@@ -7,11 +7,12 @@ iCube Source/iOS/PVContinuity.
 
 Run `swift test` to verify the package. Database, save and library paths come from
 the host app. The existing `_icube-continuity._tcp` discovery protocol is retained
-for compatibility with installed iCube peers; sharing across other applications
-requires an explicit protocol and authorization compatibility decision.
+for compatibility with installed iCube peers; the proposed cross-app protocol is being developed in ContinuityKit.
 
-This is distinct from Provenance-Emu/ContinuityKit, which iFly already consumes.
-Do not substitute one for the other: their APIs and wire protocols differ.
+iFly uses ContinuityKit 1.x, and iCube uses PVContinuity 1.x. Provenance implements
+both peer protocols in its own PVLibrarySharing package. The proposed shared destination
+is ContinuityKit v2. Keep publishing PVContinuity for iCube until its migration is complete.
+[Three-app migration design](https://github.com/Provenance-Emu/Provenance/blob/develop/docs/superpowers/specs/2026-11-25-one-continuity-package-design.md).
 
 The original GPL-2.0-or-later source notices are retained; see COPYING.
 
